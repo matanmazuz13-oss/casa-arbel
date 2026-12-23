@@ -243,8 +243,8 @@ const near = (el, fn) => new IntersectionObserver(([e], o) => { if (e.isIntersec
   };
   rooms.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) room($$("button", rooms).indexOf(b)); });
   // the other villa opens on the same part of the house
-  $$("[data-villa]", sec).forEach((b) => (b.onclick = () => { if (b.dataset.villa !== v) villa(b.dataset.villa, $$("button", rooms).findIndex((x) => x.getAttribute("aria-pressed") === "true")); }));
-  near(sec, () => villa("prem"));
+  $$("[data-villa]", sec).forEach((b) => (b.onclick = () => { if (b.dataset.villa !== v) villa(b.dataset.villa, Math.max(0, $$("button", rooms).findIndex((x) => x.getAttribute("aria-pressed") === "true"))); }));
+  near(sec, () => rooms.children.length || villa(v)); // an early tap has already drawn its villa
 })();
 
 // ---------- the yard: a part of the drawing, and its photos ----------
